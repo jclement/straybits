@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapSiphon — Encrypted iPhone photo backup</title>
+  <meta name="description" content="SnapSiphon encrypts your photos and videos on your iPhone, then backs them up to S3-compatible storage you control.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/snapsiphon/style.css">
+</head>
+<body>
+
+<canvas id="bits" aria-hidden="true"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <img src="/assets/icon-192.png" alt="" width="30" height="30">
+      <span>stray<span class="bits">bits</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/#services">./services</a>
+      <a href="/#products">./products</a>
+      <a href="/#about">./about</a>
+      <a href="/#contact">./contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="prose snapsiphon">
+  <p class="eyebrow">// snapsiphon</p>
+  <div class="snapsiphon-head">
+    <img src="/snapsiphon/icon.png" alt="" width="84" height="84">
+    <h1><span class="nowrap">Your photos.</span> <span class="nowrap">Your keys.</span> <span class="nowrap">Your bucket.</span></h1>
+  </div>
+  <p>SnapSiphon encrypts your photos and videos on your iPhone, then uploads them to S3-compatible storage you control. Your provider stores the files but can't open them.</p>
+  <p>SnapSiphon is for iPhone. It's not on the App Store yet, but you can <a href="https://github.com/jclement/snapsiphon" rel="noopener">read the source on GitHub</a>.</p>
+
+  <figure class="terminal">
+    <figcaption class="terminal-bar">Example of what your provider sees</figcaption>
+    <pre tabindex="0" aria-label="Example bucket listing"><span class="t">SnapSiphon/</span>
+├─ <span class="t">objects/</span>
+│  ├─ 3f/3f9ac41e…  <span class="m">2.4 MB</span>
+│  ├─ a7/a70be652…  <span class="m">118 MB</span>
+│  └─ e1/e1d4780c…  <span class="m">3.1 MB</span>
+└─ <span class="v">checkpoints/</span>
+   └─ 000001/
+      ├─ checkpoint.age
+      └─ journal000001.age
+
+<span class="m"># sizes and times, but no photos,</span>
+<span class="m"># filenames or albums</span></pre>
+  </figure>
+
+  <!-- Screenshots: real ones only. Copy them to public/snapsiphon/, uncomment
+       this block, and set each image's real alt text, width and height.
+  <div class="snapsiphon-shots">
+    <img src="/snapsiphon/FILE.jpg" alt="DESCRIBE THE SCREEN" width="W" height="H" loading="lazy">
+  </div>
+  -->
+
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Choose your keys.</strong> SnapSiphon creates a key on your phone. You can add others, including Secure Enclave and YubiKey recipients. Any one matching secret key can open a file.</li>
+    <li><strong>Encrypt on your iPhone.</strong> Each original is encrypted in the open <a href="https://age-encryption.org">age</a> format before it's uploaded. Its name in your bucket is scrambled using a secret stored in your encrypted index.</li>
+    <li><strong>Upload and check.</strong> Files go straight from your phone to your bucket. Verify then checks that every backup is there and the right size, without downloading your photos.</li>
+  </ol>
+
+  <h2 id="restore">Your backup doesn't need SnapSiphon</h2>
+  <p>You restore on a computer, using a single Python script you export from the app. It downloads your files, decrypts them, gives them back their original names and checks each one against its recorded SHA-256 hash.</p>
+  <p>That's by design. If the app, your phone or Straybits ever disappears, the script and your key still work. The files are in the standard age format, so you can also open them with other age tools.</p>
+
+  <figure class="terminal">
+    <figcaption class="terminal-bar">Restoring on your computer</figcaption>
+    <pre tabindex="0" aria-label="Restore command"><span class="m"># with Python 3.8+ and age installed</span>
+<span class="t">$</span> python3 restore.py ~/Restored
+
+<span class="m"># also restore photos you deleted,</span>
+<span class="m"># if their backups still exist</span>
+<span class="t">$</span> python3 restore.py ~/Restored --all</pre>
+  </figure>
+
+  <p><a href="/snapsiphon/support#restore">See the restore steps</a></p>
+
+  <h2>Is it for you?</h2>
+  <p>SnapSiphon is for people who are comfortable creating a storage bucket and access key, and looking after an encryption key. If that sounds like a chore, another backup service will suit you better.</p>
+  <ul>
+    <li><strong>Bring your own storage.</strong> You need an S3-compatible bucket that works over HTTPS, such as Backblaze B2, Cloudflare R2, AWS S3 or your own server. Your provider may charge you for it.</li>
+    <li><strong>Keep your keys safe.</strong> If you lose every secret key that can open your backup, it can't be recovered. We don't have a copy. Save your key somewhere other than your phone.</li>
+    <li><strong>Know what's saved.</strong> SnapSiphon saves original photos and videos, but not your edits, albums or the second file in a RAW+JPEG pair. Live Photo motion clips are optional and off by default.</li>
+  </ul>
+
+  <h2>What it costs</h2>
+  <p>Manual backups, verification and the restore script are free. A one-time purchase adds background backups. iOS decides when those run, so they aren't guaranteed. The <a href="https://github.com/jclement/snapsiphon">source code is public</a> under the MIT licence, and the <a href="/snapsiphon/privacy">privacy policy</a> explains exactly where your data goes.</p>
+  <p>The app has no account, ads or tracking.</p>
+
+  <p><a href="/snapsiphon/support">Support</a> · <a href="/snapsiphon/privacy">Privacy policy</a></p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="left">
+      <img src="/assets/icon-192.png" alt="">
+      <span>© <span id="year">2026</span> Straybits Corporation</span>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy">privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

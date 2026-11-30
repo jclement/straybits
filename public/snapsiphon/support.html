@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapSiphon Support — Straybits</title>
+  <meta name="description" content="Set up SnapSiphon, fix common problems and restore your photos on a computer.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/snapsiphon/style.css">
+</head>
+<body>
+
+<canvas id="bits" aria-hidden="true"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <img src="/assets/icon-192.png" alt="" width="30" height="30">
+      <span>stray<span class="bits">bits</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/#services">./services</a>
+      <a href="/#products">./products</a>
+      <a href="/#about">./about</a>
+      <a href="/#contact">./contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="prose snapsiphon">
+  <p class="eyebrow">// snapsiphon / support</p>
+  <h1>SnapSiphon Support</h1>
+  <p>Can't find your answer here? Use the <a href="/#contact">contact form</a>. Tell us your iPhone model, iOS version, SnapSiphon version, storage provider and the exact error. You'll find the app version at the bottom of the Help tab.</p>
+  <div class="note"><p><strong>Never send us your secrets.</strong> That means secret encryption keys (<code>AGE-SECRET-KEY-…</code>), storage credentials and restore scripts, even a script exported without secrets. Check screenshots for them too. We'll never ask for any of these. If you've shared a storage credential, revoke it with your provider. If you've shared a secret encryption key, <a href="#contact">contact us</a> without including it. Adding a new key doesn't protect files you've already uploaded.</p></div>
+
+  <h2 id="setup">Set up SnapSiphon</h2>
+  <ol>
+    <li><strong>Create a private bucket</strong> with an S3-compatible provider. It must work over HTTPS. Use a separate folder for each phone. Two phones must never back up to the same one.</li>
+    <li><strong>Create an access key</strong> that only works with that bucket and can read, write and list files. Backups don't need permission to delete. Only cleanup does. Don't set rules that automatically delete finished backups.</li>
+    <li><strong>Save your encryption key.</strong> Go to <strong>Settings → Encryption key</strong>, tap the eye beside <strong>★ THIS PHONE</strong> and save the secret key somewhere other than your phone, such as a password manager. You can add other public keys here. Make sure you have their secret keys or hardware.</li>
+    <li><strong>Connect your storage.</strong> Go to <strong>Settings → Storage bucket</strong>, enter your details and tap <strong>Save &amp; Test</strong>. The same screen has example settings for common providers. The test only checks that SnapSiphon can list your files. Your first backup will show whether it can read and write them.</li>
+    <li><strong>Run your first backup.</strong> On the Backup tab, allow access to your photos, then tap <strong>Back Up Now</strong>. Keep the app open while it runs.</li>
+    <li><strong>Export your restore script</strong> and try restoring your photos while you still have your phone. A backup is only proven once you've restored from it.</li>
+  </ol>
+
+  <h2 id="restore">Restore your photos</h2>
+  <p>You restore on a computer, using a Python script. It works without the SnapSiphon app, so <strong>export the script before you need it</strong>. You'll need Python 3.8 or later and enough free space for your photos.</p>
+  <ol>
+    <li>In the app, go to <strong>Settings → Disaster recovery → Restore script</strong>.
+      <ul>
+        <li><strong>With secrets baked in</strong> includes your storage credentials and this phone's secret encryption key, if it has one. Store it like a password. Anyone who has it may be able to read your whole backup and use your storage key.</li>
+        <li><strong>Without secrets</strong> asks for the storage secret key and encryption key when you run it, so save those separately. If you use a temporary session token, you'll need to add that too.</li>
+      </ul>
+    </li>
+    <li>Save <code>restore.py</code> to your computer.</li>
+    <li>Install the <a href="https://github.com/FiloSottile/age#installation"><code>age</code> command-line tool</a>. If you can't, you can install Python's <code>cryptography</code> package instead with <code>python3 -m pip install cryptography</code>, but it doesn't work with hardware keys. For a Secure Enclave or YubiKey key, you need <code>age</code>, the matching age plugin, the original hardware, and the plugin's identity in place of the secret key.</li>
+    <li>Open a terminal in the folder containing the script and run:
+      <pre tabindex="0"><code>python3 restore.py ~/Restored</code></pre>
+    </li>
+    <li>Check the settings it shows. Enter a setting's number to change it, or press Enter to start.</li>
+    <li>When it finishes, check that it says <strong>0 failed</strong> and read any warnings. Open some photos and videos to make sure they work.</li>
+  </ol>
+  <p>If the restore stops or some files fail, run the same command again. Files that were already restored are checked and skipped. To include photos you've deleted, if their backups still exist, add <code class="nowrap">--all</code>.</p>
+  <p>All your photos and videos are restored to one folder. If two have the same name, the script adds a short code to one of them. If you backed up Live Photo motion clips, each Live Photo comes back as a separate photo and video. The files keep the information saved inside them, but the dates shown by your computer may be the day you restored them. Albums aren't restored.</p>
+  <p><strong>Seeing <code>CERTIFICATE_VERIFY_FAILED</code> on a Mac?</strong> If you installed Python from python.org, run <strong>Install Certificates.command</strong> from its folder in Applications, then try again.</p>
+
+  <h2 id="lost-keys">If you've lost your key</h2>
+  <p>You need a secret key that matches one of the keys used when each file was uploaded. Look for:</p>
+  <ul>
+    <li>the secret key on your original phone, in <strong>Settings → Encryption key</strong></li>
+    <li>a copy saved in your password manager</li>
+    <li>a restore script exported with secrets</li>
+    <li>the hardware for a Secure Enclave or YubiKey key you added before those files were uploaded</li>
+  </ul>
+  <p><strong>If none of these has a matching key, your backup can't be recovered.</strong> We don't have a copy or another way in. If your photos are still on your phone, set up a key you've saved and back them up to a new, empty folder. Adding a key to an existing backup only covers files uploaded after that.</p>
+  <p>If you've lost your storage access key instead, create a new one with your provider. Your encrypted files aren't affected.</p>
+
+  <h2 id="new-phone">Moving to a new phone</h2>
+  <p>Your encryption key and storage credentials don't move to a new phone. <strong>Save your secret key before you erase the old one</strong>, and stop backing up from the old phone. On the new phone:</p>
+  <ol>
+    <li><strong>Before you back up</strong>, paste your saved key in <strong>Settings → Encryption key</strong>. If the app asks to replace the key it just created, check that nothing has been backed up with that key, then confirm.</li>
+    <li>If you use other recipients, add them again. Remove the new phone's original public key from the list if you don't need it.</li>
+    <li>Enter your storage details and tap <strong>Back Up Now</strong>. If SnapSiphon finds your existing backup, choose <strong>Verify match first</strong> to compare it with your photos, or <strong>Take over this repository</strong> to continue it.</li>
+  </ol>
+  <p>Taking over reconnects the phone to your backup so it can add new photos. It doesn't download your old ones. To get those back, <a href="#restore">restore them on a computer</a>.</p>
+
+  <h2 id="problems">Common problems</h2>
+  <h3>“Connection failed” or a network error</h3>
+  <p>Check the endpoint, region, bucket name and <strong>Path-style addressing</strong> setting against the examples on the Storage screen. Your server must use HTTPS with a certificate your iPhone trusts. If it's on a private network or VPN, make sure your phone is connected to it.</p>
+  <h3>HTTP 403</h3>
+  <p>Your provider refused the request. Check the access key, secret key, region and your phone's clock, and that the key can read, write and list files in this bucket and folder. Also check whether you've reached a storage or spending limit. If only cleanup fails, the key may not be allowed to delete, or Object Lock may still be protecting the files.</p>
+  <h3>HTTP 404</h3>
+  <p>Check the endpoint, the bucket name and the path-style setting.</p>
+  <h3>“Waiting for Wi-Fi” or “Paused — battery below…”</h3>
+  <p>Connect to Wi-Fi or charge your phone. You can change these limits under <strong>Settings → Conditions</strong>.</p>
+  <h3>“Existing backup found”</h3>
+  <p>This folder already has a SnapSiphon backup. If another phone still uses it, choose a different folder. If it's your own backup from an old phone or earlier installation, follow the steps for <a href="#new-phone">moving to a new phone</a>.</p>
+  <h3>“Repository conflict — backups halted”</h3>
+  <p>SnapSiphon stopped because your backup's history isn't what it expected, possibly because another phone is using the same folder. Stop backups on every phone that uses it, and don't delete anything from the bucket. If another phone is still in use, give each one its own folder. If you're not sure what happened, contact us before you reset or reload anything.</p>
+  <h3>Some photos are missing from the backup</h3>
+  <p>Check your photo access in iOS Settings, then the filters and start date under <strong>Settings → What to back up</strong>. Hidden photos and Live Photo motion clips are off by default. To back up hidden photos, you also need to turn off the Hidden album's Face ID lock in the iOS Photos settings during the backup. Edits, albums and the second file in a RAW+JPEG pair aren't backed up. If an original is in iCloud, your phone needs a connection and enough free space to download it.</p>
+  <h3>Background backups aren't running</h3>
+  <p>Background backups need the one-time purchase, with <strong>Settings → Automation → Back up in the background</strong> turned on. Check that Background App Refresh is on in iOS Settings, open SnapSiphon from time to time, and leave your phone charging and online. Connect to Wi-Fi too if <strong>Wi-Fi only</strong> is on. iOS decides when these backups run and may skip them, so check your last backup time and run one yourself when it matters. If SnapSiphon is waiting for you to make a choice, background backups can't continue until you open the app.</p>
+
+  <h2 id="purchases">Restore Purchases</h2>
+  <p>Already bought background backups? Sign in with the Apple Account you used to buy them, go to <strong>Settings → Automation</strong> and tap <strong>Restore</strong>. This restores your purchase, not your photos. Apple handles payments and <a href="https://reportaproblem.apple.com/">refund requests</a>.</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>Use the <a href="/#contact">contact form</a>, which needs JavaScript. Please leave out keys, credentials, restore scripts and private photos. Don't post them in a public GitHub issue either. Our <a href="/snapsiphon/privacy">privacy policy</a> explains how your data is handled.</p>
+
+  <p><a href="/snapsiphon">About SnapSiphon</a> · <a href="/snapsiphon/privacy">Privacy policy</a></p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="left">
+      <img src="/assets/icon-192.png" alt="">
+      <span>© <span id="year">2026</span> Straybits Corporation</span>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy">privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

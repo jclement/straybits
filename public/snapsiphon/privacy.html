@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapSiphon Privacy Policy — Straybits</title>
+  <meta name="description" content="Privacy policy for the SnapSiphon iPhone app.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/snapsiphon/style.css">
+</head>
+<body>
+
+<canvas id="bits" aria-hidden="true"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <img src="/assets/icon-192.png" alt="" width="30" height="30">
+      <span>stray<span class="bits">bits</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/#services">./services</a>
+      <a href="/#products">./products</a>
+      <a href="/#about">./about</a>
+      <a href="/#contact">./contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="prose snapsiphon">
+  <p class="eyebrow">// snapsiphon / privacy</p>
+  <h1>SnapSiphon Privacy Policy</h1>
+  <p class="updated">Effective November 30, 2026</p>
+
+  <p>SnapSiphon is made by Straybits Corporation (“we”, “us”). It backs up your photos and videos from your iPhone straight to storage you choose. We don't run a server for the app, so your photos, keys and storage credentials don't come to us. The app has no SnapSiphon account, ads, analytics or tracking, and includes no third-party code.</p>
+
+  <h2>What the app uses</h2>
+  <p>With your permission, SnapSiphon reads your photos and videos, along with details such as their type, filename, capture date, and whether they're favourites, hidden or Live Photos. It uses these to choose, encrypt, back up and keep track of your files. It never changes or deletes anything in your photo library. You choose which photos it can access, and can change that in iOS Settings.</p>
+  <p>It also checks your network connection and battery level on your phone so it knows when to pause. Face ID, Touch ID and passcode checks are handled by iOS. The app only learns whether the check passed.</p>
+
+  <h2 id="on-your-phone">What stays on your iPhone</h2>
+  <ul>
+    <li><strong>In the iOS Keychain:</strong> your storage access key ID, secret key and optional session token, your encryption recipients (public keys), a random ID for this installation and, if this phone has one, its secret encryption key and matching public key. SnapSiphon creates that secret key when you first open the app, unless you've already set up keys. These items are saved for this device only, so they don't move to a new phone.</li>
+    <li><strong>In the app's settings:</strong> your preferences, storage address, region, bucket and folder, plus the time of your last completed backup and whether your provider supports a particular upload feature.</li>
+    <li><strong>In a local index:</strong> each item's iOS photo ID, filename, type, size, dates, file hashes, backup status, any error and whether it's hidden. It also holds your backup's position and the secret used to scramble file names. SnapSiphon doesn't add its own encryption to this index. iOS protects it as app data.</li>
+    <li><strong>In temporary files:</strong> an unencrypted copy of each original while it's being processed, its encrypted copy, and files used for checks. SnapSiphon asks iOS to encrypt the photo copies whenever the phone is locked. It deletes these working files when it's done with them, and clears any left by a crash the next time it opens.</li>
+  </ul>
+  <p>The activity log is kept in memory and isn't saved. Your device backups may include the app's settings and index, depending on your Apple settings.</p>
+  <p>When you view a restore script, the app makes a temporary copy for sharing, and deletes it when you close the screen. If you copy a key or script, iOS puts it on the clipboard, where other apps or your other Apple devices may be able to read it. If you share or save it, it goes wherever you choose. A script exported “with secrets baked in” can contain everything needed to read your backup, so store it like a password. The version without secrets still includes your storage address, bucket and access key ID.</p>
+
+  <h2 id="your-storage">What goes to your storage</h2>
+  <p>SnapSiphon connects over HTTPS to the storage you set up. It uploads:</p>
+  <ul>
+    <li><strong>Encrypted photos and videos.</strong> These are the original files, including any information saved inside them, such as the date, camera and location.</li>
+    <li><strong>An encrypted index and change history.</strong> These contain the details kept in the local index, such as iOS photo IDs, filenames, dates, hashes and deletions. The history also includes the random installation ID and the device name iOS gives the app.</li>
+  </ul>
+  <p>The app also downloads encrypted index files, and sometimes encrypted photos, to check or repair your backup.</p>
+
+  <h3>What your storage provider can still see</h3>
+  <p>Encryption hides what's in your files, but not everything about them. Your provider can see:</p>
+  <ul>
+    <li>your IP address, when you connect, and standard connection details, which can include app and iOS networking versions</li>
+    <li>the access key ID and any session token you use, and your bucket and folder names. Requests are signed with your secret key, but the secret key itself isn't sent</li>
+    <li>object names. Photo and video names are scrambled, but the names of index and history files follow a pattern that shows it's a SnapSiphon backup and how often it changes</li>
+    <li>how many objects there are, when they're uploaded, requested or deleted, and their exact encrypted size, which is close to the size of the original</li>
+    <li>that each file uses the age format, how many keys can open it and what kind they are. For Secure Enclave and YubiKey recipients, a short tag based on the public key can show that files share a recipient</li>
+  </ul>
+  <p>Your provider may keep logs of this. Its own terms and privacy policy apply. If you run your own server, those logs are yours to manage.</p>
+
+  <h2 id="apple">What Apple handles</h2>
+  <ul>
+    <li><strong>iCloud Photos:</strong> if an original isn't on your phone, SnapSiphon asks iOS to download it from iCloud.</li>
+    <li><strong>Purchases:</strong> Apple processes the optional background backup purchase and tells the app whether you own it. The app doesn't receive your payment card details or send purchase information to us. Apple gives developers sales reports.</li>
+    <li><strong>Reminders:</strong> these are local notifications, scheduled on your phone. We don't use a push notification server.</li>
+    <li><strong>TestFlight and diagnostics:</strong> if you use TestFlight or choose to share analytics with app developers, Apple may give us crash reports, usage information or feedback. We use these to fix and improve the app. You can turn off analytics sharing in iOS Settings.</li>
+  </ul>
+  <p><a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a> covers how it handles this information.</p>
+
+  <h2 id="deletion">Keeping and deleting your data</h2>
+  <p>Your backup stays in your storage until it's deleted there. Deleting a photo from your phone doesn't immediately delete its backup. With full photo access, SnapSiphon normally marks it as deleted at the next scan. It removes the file only if you turn on automatic purging or tap <strong>Clean up now</strong>, after the waiting period you set. Your access key must also have permission to delete, and your storage settings must allow it. The encrypted history can still contain details of deleted photos.</p>
+  <ul>
+    <li><strong>On your iPhone:</strong> deleting the app removes its settings, index and temporary files, but iOS may keep its Keychain items. You can remove this phone's secret key in <strong>Settings → Encryption key</strong> before you delete the app. <strong>Save a copy first if you want to keep access to your backups.</strong> If no keys are left, the app creates a new one the next time it opens. The app doesn't have a button to erase storage credentials, so revoke the access key with your provider to make sure it can't be used again.</li>
+    <li><strong>In your storage:</strong> deleting the app doesn't delete your backup. Use your provider's tools to delete the SnapSiphon folder, including any old versions and unfinished uploads. Retention rules such as Object Lock can delay this, and your provider may keep its own logs or copies.</li>
+    <li><strong>Elsewhere:</strong> delete any keys, restore scripts, device backups or restored photos you've saved in other places.</li>
+  </ul>
+  <p>To stop SnapSiphon accessing your photos, change its access in iOS Settings. To stop it using your storage, revoke its access key with your provider. We don't hold your backup, so we can't view, recover or delete it for you.</p>
+
+  <h2 id="website">This website</h2>
+  <p>SnapSiphon's pages are part of straybits.ca. Like the rest of the site, they have no analytics, ads or tracking scripts, and we don't set cookies.</p>
+  <ul>
+    <li><strong>Google Fonts:</strong> these pages load fonts from Google, so Google receives your IP address and standard request details, such as your browser type. See <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>.</li>
+    <li><strong>Our script:</strong> one script, hosted here, draws the moving background and updates the year in the footer. On the home page, it also runs the animations, the contact form and its spam check. It doesn't track you.</li>
+    <li><strong>Cloudflare:</strong> it hosts the site and processes request details such as your IP address, browser and the page you asked for, to deliver and protect it. It may keep logs, ask your browser to report connection errors, or set a cookie if it needs to run a security check. See <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare's privacy policy</a>.</li>
+  </ul>
+  <p>The <a href="/privacy">straybits.ca privacy policy</a> covers the whole site. Links to other sites, such as GitHub, are covered by their own policies.</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>For privacy questions or requests, use the <a href="/#contact">contact form</a>. We store your name, email address, message, IP address and the time you sent it in a database hosted by Cloudflare. We also keep the one-time code from the form's spam check, so it can't be used again. The form also emails your name, email address and message to us through halmail, another Straybits product. We use your message only to read and respond to it.</p>
+  <p>We keep messages only as long as we need them to deal with your question, and delete them periodically. You can use the form to ask us to delete yours sooner. Please don't send us keys, credentials or restore scripts.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, we'll post the new version here and update the date at the top.</p>
+
+  <p><a href="/snapsiphon">About SnapSiphon</a> · <a href="/snapsiphon/support">Support</a></p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="left">
+      <img src="/assets/icon-192.png" alt="">
+      <span>© <span id="year">2026</span> Straybits Corporation</span>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy">privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
