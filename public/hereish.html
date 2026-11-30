@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hereish — PDF maps. You are here. Ish.</title>
+  <meta name="description" content="Hereish is an iPhone app that puts you on your own georeferenced PDF maps, even offline.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .hereish-head { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+    .hereish-head img { border-radius: 22%; flex: none; }
+    .hereish-head h1 { margin: 0; }
+    .hereish-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 32px 0; }
+    .hereish-shots img { width: 100%; height: auto; border-radius: 14px; display: block; }
+    @media (max-width: 560px) { .hereish-shots { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+
+<canvas id="bits" aria-hidden="true"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <img src="/assets/icon-192.png" alt="" width="30" height="30">
+      <span>stray<span class="bits">bits</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/#services">./services</a>
+      <a href="/#products">./products</a>
+      <a href="/#about">./about</a>
+      <a href="/#contact">./contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="prose">
+  <p class="eyebrow">// hereish</p>
+  <div class="hereish-head">
+    <img src="/hereish/icon.png" alt="" width="84" height="84">
+    <h1>You are here. Ish.</h1>
+  </div>
+  <p>Your PDF map already knows the terrain. Hereish adds the little dot that tells you where you fit in. It's free, it works offline, and it's coming soon for iPhone.</p>
+
+  <div class="hereish-shots">
+    <img src="/hereish/01-here.jpg" alt="Your position and saved pins on a PDF map" width="600" height="1304" loading="lazy">
+    <img src="/hereish/02-navigate.jpg" alt="Distance and direction to a saved pin" width="600" height="1304" loading="lazy">
+    <img src="/hereish/03-place.jpg" alt="Placing a pin with the crosshair" width="600" height="1304" loading="lazy">
+    <img src="/hereish/04-maps.jpg" alt="The map list, with the map you are on first" width="600" height="1304" loading="lazy">
+    <img src="/hereish/05-waypoints.jpg" alt="Saved waypoints with distances and directions" width="600" height="1304" loading="lazy">
+    <img src="/hereish/06-where.jpg" alt="The Where am I screen in night colours" width="600" height="1304" loading="lazy">
+  </div>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Finds you</strong> on your own georeferenced PDFs, and shows which of your maps you're on.</li>
+    <li><strong>Remembers the good spots.</strong> Place a pin with a crosshair or your GPS location, then add an icon and notes. Import and export GPX.</li>
+    <li><strong>Points the way</strong> to any pin, with straight-line distance and direction.</li>
+    <li><strong>Places plain PDFs</strong> by matching points on the page to real coordinates.</li>
+    <li><strong>Speaks nerd:</strong> UTM, MGRS, Plus Codes, Maidenhead and Geohash.</li>
+  </ul>
+
+  <h2>What it doesn't do</h2>
+  <p>No account, ads or analytics. Hereish doesn't include maps, so bring your own PDFs. Directions are straight lines. They don't plan a safe route, or mean you're allowed to cross the land. Carry a backup, and check current notices and closures.</p>
+
+  <h2>Try it with our map</h2>
+  <p><a href="/hereish/larkspur-ridge.pdf">Larkspur Ridge (PDF, about 4 MB)</a> has real georeferencing, but the place is made up. The screenshots use fictional maps too. Please don't navigate with any of them.</p>
+
+  <p><a href="/hereish/support">Support</a> · <a href="/hereish/privacy">Privacy policy</a></p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="left">
+      <img src="/assets/icon-192.png" alt="">
+      <span>© <span id="year">2026</span> Straybits Corporation</span>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy">privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

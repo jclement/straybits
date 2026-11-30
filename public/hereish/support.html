@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hereish Support — Straybits</title>
+  <meta name="description" content="Help with the Hereish iPhone app.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<canvas id="bits" aria-hidden="true"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <img src="/assets/icon-192.png" alt="" width="30" height="30">
+      <span>stray<span class="bits">bits</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/#services">./services</a>
+      <a href="/#products">./products</a>
+      <a href="/#about">./about</a>
+      <a href="/#contact">./contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="prose">
+  <p class="eyebrow">// hereish / support</p>
+  <h1>Hereish Support</h1>
+  <p class="updated">Lost? Only slightly.</p>
+
+  <p>Email <a href="mailto:support@straybits.ca">support@straybits.ca</a>. Include your iPhone model, iOS version and Hereish version, and tell us what you expected and what happened. A link to the PDF or a screenshot can help, but remove private location details first.</p>
+
+  <h2>Common questions</h2>
+  <ul>
+    <li><strong>There's no location dot.</strong> Allow location access in iOS Settings, turn on Precise Location, and check that you're inside the area the map covers.</li>
+    <li><strong>My PDF has no georeference.</strong> Choose "Place this map" and match points on the page to real coordinates. Older TerraGo maps may need this too.</li>
+    <li><strong>A map won't import.</strong> Check that the PDF opens in another app and that your iPhone has free storage. Only the first page is used.</li>
+    <li><strong>Directions ignore trails.</strong> Hereish points in a straight line to your waypoint. It doesn't follow roads or trails.</li>
+    <li><strong>How do I use a map offline?</strong> Import it before you lose coverage. Hereish doesn't download maps itself.</li>
+    <li><strong>How do I move my waypoints?</strong> In Waypoints, use the ••• menu to import or export GPX.</li>
+    <li><strong>I need a map to test with.</strong> Try <a href="/hereish/larkspur-ridge.pdf">Larkspur Ridge</a>. It's a made-up place, so don't navigate with it.</li>
+  </ul>
+
+  <p>Hereish can't tell you whether you're allowed on the land, and doesn't replace current land-use notices. Check your map's date and any restrictions.</p>
+
+  <p><a href="/hereish">About Hereish</a> · <a href="/hereish/privacy">Privacy policy</a></p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="left">
+      <img src="/assets/icon-192.png" alt="">
+      <span>© <span id="year">2026</span> Straybits Corporation</span>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy">privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
