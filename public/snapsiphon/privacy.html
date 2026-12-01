@@ -47,11 +47,19 @@
   <h2 id="on-your-phone">What stays on your iPhone</h2>
   <ul>
     <li><strong>In the iOS Keychain:</strong> your storage access key ID, secret key and optional session token, your encryption recipients (public keys), a random ID for this installation and, if this phone has one, its secret encryption key and matching public key. SnapSiphon creates that secret key when you first open the app, unless you've already set up keys. These items are saved for this device only, so they don't move to a new phone.</li>
-    <li><strong>In the app's settings:</strong> your preferences, storage address, region, bucket and folder, plus the time of your last completed backup and whether your provider supports a particular upload feature.</li>
+    <li><strong>In the app's settings:</strong> your preferences, storage address, region, bucket and folder, plus the time of your last completed backup, whether your provider supports a particular upload feature, and a note that background tasks from older versions have been cancelled.</li>
     <li><strong>In a local index:</strong> each item's iOS photo ID, filename, type, size, dates, file hashes, backup status, any error and whether it's hidden. It also holds your backup's position and the secret used to scramble file names. SnapSiphon doesn't add its own encryption to this index. iOS protects it as app data.</li>
-    <li><strong>In temporary files:</strong> an unencrypted copy of each original while it's being processed, its encrypted copy, and files used for checks. SnapSiphon asks iOS to encrypt the photo copies whenever the phone is locked. It deletes these working files when it's done with them, and clears any left by a crash the next time it opens.</li>
+    <li><strong>In records of unfinished work:</strong> these let SnapSiphon safely finish work that was interrupted:
+      <ul>
+        <li><strong>Index updates:</strong> the encrypted contents of at most one unconfirmed update, with its position and hashes, including a hash of the keys it was encrypted to. Positions and hashes may also be kept for updates it can't send again. After you change your keys, a hash of the new list is kept until the index is updated for it. If the unconfirmed update removes deleted photos, the record also has each one's iOS photo ID, storage name and deletion time.</li>
+        <li><strong>Storage locations:</strong> a hash of each one you've used, and the highest index position SnapSiphon has tried to write there. A hash hides the location, but someone who guesses the location could confirm it.</li>
+        <li><strong>Large uploads:</strong> for up to 200 unfinished uploads, a hash of the storage location, the file's name in your storage, the upload ID, the start time and how many times cleanup was refused.</li>
+        <li><strong>Repairs:</strong> while a backed-up photo is being repaired, its last stored details, which are the same kind of details as in the local index.</li>
+      </ul>
+      None of these records are sent to us. Index updates, file names and upload IDs go only to your storage provider as part of normal backups, and index updates are encrypted. The last stored details of a photo being repaired are also used for its normal entry in your encrypted backup index. Location hashes, index positions and upload records stay on your phone if you reset the index.</li>
+    <li><strong>In temporary files:</strong> an unencrypted copy of each original while it's being processed, its encrypted copy, and files used for checks. SnapSiphon asks iOS to keep unencrypted copies locked whenever the phone is locked. Files that SnapSiphon has already encrypted can be used after you first unlock the phone following a restart, so an upload in progress may be able to finish. It deletes these working files when it's done with them, and clears any left by a crash the next time it opens.</li>
   </ul>
-  <p>The activity log is kept in memory and isn't saved. Your device backups may include the app's settings and index, depending on your Apple settings.</p>
+  <p>The activity log is kept in memory and isn't saved. Your device backups may include the app's settings, index and records of unfinished work, depending on your Apple settings.</p>
   <p>When you view a restore script, the app makes a temporary copy for sharing, and deletes it when you close the screen. If you copy a key or script, iOS puts it on the clipboard, where other apps or your other Apple devices may be able to read it. If you share or save it, it goes wherever you choose. A script exported “with secrets baked in” can contain everything needed to read your backup, so store it like a password. The version without secrets still includes your storage address, bucket and access key ID.</p>
 
   <h2 id="your-storage">What goes to your storage</h2>
@@ -76,7 +84,7 @@
   <h2 id="apple">What Apple handles</h2>
   <ul>
     <li><strong>iCloud Photos:</strong> if an original isn't on your phone, SnapSiphon asks iOS to download it from iCloud.</li>
-    <li><strong>Purchases:</strong> Apple processes the optional background backup purchase and tells the app whether you own it. The app doesn't receive your payment card details or send purchase information to us. Apple gives developers sales reports.</li>
+    <li><strong>Downloads:</strong> Apple handles App Store downloads and gives developers reports about them.</li>
     <li><strong>Reminders:</strong> these are local notifications, scheduled on your phone. We don't use a push notification server.</li>
     <li><strong>TestFlight and diagnostics:</strong> if you use TestFlight or choose to share analytics with app developers, Apple may give us crash reports, usage information or feedback. We use these to fix and improve the app. You can turn off analytics sharing in iOS Settings.</li>
   </ul>
@@ -85,7 +93,7 @@
   <h2 id="deletion">Keeping and deleting your data</h2>
   <p>Your backup stays in your storage until it's deleted there. Deleting a photo from your phone doesn't immediately delete its backup. With full photo access, SnapSiphon normally marks it as deleted at the next scan. It removes the file only if you turn on automatic purging or tap <strong>Clean up now</strong>, after the waiting period you set. Your access key must also have permission to delete, and your storage settings must allow it. The encrypted history can still contain details of deleted photos.</p>
   <ul>
-    <li><strong>On your iPhone:</strong> deleting the app removes its settings, index and temporary files, but iOS may keep its Keychain items. You can remove this phone's secret key in <strong>Settings → Encryption key</strong> before you delete the app. <strong>Save a copy first if you want to keep access to your backups.</strong> If no keys are left, the app creates a new one the next time it opens. The app doesn't have a button to erase storage credentials, so revoke the access key with your provider to make sure it can't be used again.</li>
+    <li><strong>On your iPhone:</strong> deleting the app removes its settings, index, records of unfinished work and temporary files, but iOS may keep its Keychain items. You can remove this phone's secret key in <strong>Settings → Encryption key</strong> before you delete the app. <strong>Save a copy first if you want to keep access to your backups.</strong> If no keys are left, the app creates a new one the next time it opens. The app doesn't have a button to erase storage credentials, so revoke the access key with your provider to make sure it can't be used again.</li>
     <li><strong>In your storage:</strong> deleting the app doesn't delete your backup. Use your provider's tools to delete the SnapSiphon folder, including any old versions and unfinished uploads. Retention rules such as Object Lock can delay this, and your provider may keep its own logs or copies.</li>
     <li><strong>Elsewhere:</strong> delete any keys, restore scripts, device backups or restored photos you've saved in other places.</li>
   </ul>

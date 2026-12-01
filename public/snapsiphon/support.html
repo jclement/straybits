@@ -82,7 +82,7 @@
   <p>If you've lost your storage access key instead, create a new one with your provider. Your encrypted files aren't affected.</p>
 
   <h2 id="new-phone">Moving to a new phone</h2>
-  <p>Your encryption key and storage credentials don't move to a new phone. <strong>Save your secret key before you erase the old one</strong>, and stop backing up from the old phone. On the new phone:</p>
+  <p>Your encryption key and storage credentials don't move to a new phone. <strong>Save your secret key before you erase the old one</strong>, let any backup on the old phone finish, then stop backing up from it. Make sure both phones show the correct time. When you take over, SnapSiphon leaves a very large gap to protect against uploads that arrive late, but this isn't a guarantee. On the new phone:</p>
   <ol>
     <li><strong>Before you back up</strong>, paste your saved key in <strong>Settings → Encryption key</strong>. If the app asks to replace the key it just created, check that nothing has been backed up with that key, then confirm.</li>
     <li>If you use other recipients, add them again. Remove the new phone's original public key from the list if you don't need it.</li>
@@ -105,11 +105,18 @@
   <p>SnapSiphon stopped because your backup's history isn't what it expected, possibly because another phone is using the same folder. Stop backups on every phone that uses it, and don't delete anything from the bucket. If another phone is still in use, give each one its own folder. If you're not sure what happened, contact us before you reset or reload anything.</p>
   <h3>Some photos are missing from the backup</h3>
   <p>Check your photo access in iOS Settings, then the filters and start date under <strong>Settings → What to back up</strong>. Hidden photos and Live Photo motion clips are off by default. To back up hidden photos, you also need to turn off the Hidden album's Face ID lock in the iOS Photos settings during the backup. Edits, albums and the second file in a RAW+JPEG pair aren't backed up. If an original is in iCloud, your phone needs a connection and enough free space to download it.</p>
-  <h3>Background backups aren't running</h3>
-  <p>Background backups need the one-time purchase, with <strong>Settings → Automation → Back up in the background</strong> turned on. Check that Background App Refresh is on in iOS Settings, open SnapSiphon from time to time, and leave your phone charging and online. Connect to Wi-Fi too if <strong>Wi-Fi only</strong> is on. iOS decides when these backups run and may skip them, so check your last backup time and run one yourself when it matters. If SnapSiphon is waiting for you to make a choice, background backups can't continue until you open the app.</p>
-
-  <h2 id="purchases">Restore Purchases</h2>
-  <p>Already bought background backups? Sign in with the Apple Account you used to buy them, go to <strong>Settings → Automation</strong> and tap <strong>Restore</strong>. This restores your purchase, not your photos. Apple handles payments and <a href="https://reportaproblem.apple.com/">refund requests</a>.</p>
+  <h3>A backup stopped before it finished</h3>
+  <p>Backups run while SnapSiphon is open. Open the app, tap <strong>Back Up Now</strong> and keep it open until the backup finishes. <strong>Settings → Conditions → Keep screen on</strong> stops your phone locking by itself during uploads. If your phone does lock, SnapSiphon can't prepare new photos until you unlock it. An upload that has already started may finish if iOS keeps the app running. Otherwise, it's tried again later.</p>
+  <p>To start a backup when you open the app, turn on <strong>Settings → Automation → Auto back up on open</strong>. It won't start one if the last backup finished less than 30 minutes ago. You can also set a reminder there.</p>
+  <h3>“The repository has moved on”</h3>
+  <p>Don't delete anything from the folder. First, make sure no other device uses it. If another one does, give each device its own folder. If you're not sure, contact us before you reload anything. If no other device uses it, check that you have this phone's secret key, then tap <strong>Settings → Reload index from repository</strong>. If SnapSiphon can't read everything it needs, it stops without changing this phone's index. If you don't have the secret key, use a new folder and keep the old one.</p>
+  <p><strong>After a Reload, run Verify, then run a backup before you rely on a restore script.</strong> Reload also looks for changes hidden by an upload that arrived late, but it only checks one generation back. It may not find everything if an older version of SnapSiphon had already added to an affected backup. Restore scripts exported by version 0.2 or later work with these backups. Gaps in generation numbers are normal.</p>
+  <h3>“File names SnapSiphon can't safely use”</h3>
+  <p>Your storage listed files outside the folder SnapSiphon asked for, or changed how their names are written. SnapSiphon stopped because its restore script might not be able to find your backup. If there's no backup in this folder yet, a simpler folder name may help. Use only letters, numbers and hyphens. <strong>If there's already a backup there, don't change the folder.</strong> Contact us and tell us which storage provider or server you use.</p>
+  <h3>Photos “being repaired by an older version”</h3>
+  <p>SnapSiphon looks for these files in your storage before it writes its next checkpoint. Until then, it doesn't count them as backed up.</p>
+  <h3>Leftover parts of large uploads</h3>
+  <p>SnapSiphon tries to remove the parts left by large uploads that didn't finish. If your access key can't do that, your storage may keep them, and may charge you for them, until they expire. Some providers need a rule that removes incomplete multipart uploads. Don't use a rule that deletes finished backups.</p>
 
   <h2 id="contact">Contact</h2>
   <p>Use the <a href="/#contact">contact form</a>, which needs JavaScript. Please leave out keys, credentials, restore scripts and private photos. Don't post them in a public GitHub issue either. Our <a href="/snapsiphon/privacy">privacy policy</a> explains how your data is handled.</p>
