@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Numbers — A little wild. A little wiser.</title>
+  <meta name="description" content="Magic Numbers is a twelve-round rummy game for iPhone. Play offline against AI, or take turns with friends through Game Center.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .mn-head { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+    .mn-head img { border-radius: 22%; flex: none; }
+    .mn-head h1 { margin: 0; }
+    .mn-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 32px 0; }
+    .mn-shots img { width: 100%; height: auto; border-radius: 14px; display: block; }
+    @media (max-width: 560px) { .mn-shots { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+
+<canvas id="bits" aria-hidden="true"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <img src="/assets/icon-192.png" alt="" width="30" height="30">
+      <span>stray<span class="bits">bits</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/#services">./services</a>
+      <a href="/#products">./products</a>
+      <a href="/#about">./about</a>
+      <a href="/#contact">./contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="prose">
+  <p class="eyebrow">// magicnumbers</p>
+  <div class="mn-head">
+    <img src="/magicnumbers/icon.png" alt="" width="84" height="84">
+    <h1>A little wild. A little wiser.</h1>
+  </div>
+  <p>Magic Numbers is an original take on Three Thirteen rummy for iPhone. Climb twelve rounds from three to ace, building sets and runs while keeping your leftover points low. The wild card changes every round. It's coming soon to the App Store.</p>
+
+  <div class="mn-shots">
+    <img src="/magicnumbers/01-home.jpg" alt="The home screen under a dusk sky with a lantern" width="600" height="1304" loading="lazy">
+    <img src="/magicnumbers/02-round3.jpg" alt="Round three: draw from either pile" width="600" height="1304" loading="lazy">
+    <img src="/magicnumbers/03-hand.jpg" alt="A fourteen-card hand in the ace round" width="600" height="1304" loading="lazy">
+    <img src="/magicnumbers/04-lastturn.jpg" alt="The last turn after another player goes out" width="600" height="1304" loading="lazy">
+    <img src="/magicnumbers/05-scoring.jpg" alt="Arranging melds and leftovers before confirming the score" width="600" height="1304" loading="lazy">
+    <img src="/magicnumbers/06-standings.jpg" alt="The final standings on the podium" width="600" height="1304" loading="lazy">
+  </div>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Plays offline</strong> against one to five AI opponents, with three playing styles and an adjustable pace. Your game saves after every action.</li>
+    <li><strong>Sets a table with friends</strong> through Game Center's turn-based play. Take your turn now or come back later. If someone leaves or times out, an AI player takes their seat.</li>
+    <li><strong>Lets you arrange your hand:</strong> drag cards, sort by rank or suit, or ask for suggested melds. After your last turn, you arrange your melds and leftovers and confirm the score.</li>
+    <li><strong>Looks after you</strong> with an original dusk-and-lantern table, soft sounds, optional haptics, VoiceOver actions and Reduce Motion support.</li>
+  </ul>
+
+  <h2>What it doesn't do</h2>
+  <p>No ads, purchases, chat, gambling or wagering. No account of ours, analytics or tracking. Games against the computer need no network connection; friend play needs Game Center and the internet, and only ever with friends you invite.</p>
+
+  <p><a href="/magicnumbers/support">Support</a> · <a href="/magicnumbers/privacy">Privacy policy</a></p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="left">
+      <img src="/assets/icon-192.png" alt="">
+      <span>© <span id="year">2026</span> Straybits Corporation</span>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy">privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
