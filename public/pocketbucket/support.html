@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PocketBucket Support — Straybits</title>
+  <meta name="description" content="Help with the PocketBucket iPhone app.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .prose code { font-family: var(--mono); font-size: 0.92em; }
+  </style>
+</head>
+<body>
+
+<canvas id="bits" aria-hidden="true"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <img src="/assets/icon-192.png" alt="" width="30" height="30">
+      <span>stray<span class="bits">bits</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/#services">./services</a>
+      <a href="/#products">./products</a>
+      <a href="/#about">./about</a>
+      <a href="/#contact">./contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="prose">
+  <p class="eyebrow">// pocketbucket / support</p>
+  <h1>PocketBucket Support</h1>
+  <p class="updated">503 SlowDown? Only slightly.</p>
+
+  <p>Email <a href="mailto:support@straybits.ca">support@straybits.ca</a>. Include your iPhone model, iOS version, PocketBucket version, the client and its version (for example <code>restic version</code>), and tell us what you expected and what happened. The request's row in the Logs tab helps most: tap it for the details. Never send an access key secret.</p>
+
+  <h2>Common questions</h2>
+  <ul>
+    <li><strong>My computer can't connect.</strong> PocketBucket serves only while it's open and on screen. Check that the Server tab says Running, that your computer is on the same Wi-Fi or tailnet, and use an address from the Server tab, including <code>https://</code> and <code>:9000</code>. Some networks, such as guest Wi-Fi, stop devices from reaching each other.</li>
+    <li><strong>Certificate errors.</strong> Each iPhone makes its own certificate authority. Share it from the Connect sheet, compare the fingerprint with the one in Settings, and give it to the client as the snippet shows: <code>--ca-cert</code> for rclone, <code>RESTIC_CACERT</code> for restic, <code>ca_bundle</code> for the AWS CLI, <code>~/.mc/certs/CAs</code> for mc. Don't turn off certificate checking. If you rotated the CA, every client needs the new one.</li>
+    <li><strong>SignatureDoesNotMatch.</strong> Tap the request in Logs. It shows the host the server received, the clock difference and the likely cause: usually a secret copied wrong, a clock more than 15 minutes off, or a proxy that changed the request. Use path-style addressing.</li>
+    <li><strong>The backup stopped when I locked the phone.</strong> That's iOS: apps can't keep serving in the background. PocketBucket finishes the requests in flight, then pauses, and resumes when you come back if the network hasn't changed. Plug in, open Server Mode and leave it on screen. Run the backup again to finish.</li>
+    <li><strong>AccessDenied on an append-only key.</strong> Append-only keys add new objects but can't overwrite or delete anything, by design. Tools that delete, like <code>restic prune</code> or <code>rclone sync</code>, need a read-write key. For restic, use a read-write key in a bucket of its own.</li>
+    <li><strong>InsufficientStorage or QuotaExceeded.</strong> PocketBucket keeps some space free for iOS, and a bucket stops at the quota you set. Free space on the iPhone, empty the bucket's trash, or raise its quota.</li>
+    <li><strong>Running hot.</strong> When the iPhone gets warm PocketBucket handles one transfer at a time, and it pauses if iOS reports a critical temperature. Take it out of its case and away from the sun.</li>
+    <li><strong><code>mc</code> opens a file manager.</strong> Homebrew's <code>mc</code> is Midnight Commander. Install MinIO's client.</li>
+    <li><strong>Moving to a new phone.</strong> Buckets aren't backed up with the iPhone. Copy the data off with your client, for example <code>rclone copy</code>, before you switch.</li>
+  </ul>
+
+  <p>PocketBucket is one more copy of your backups, not the only one.</p>
+
+  <p><a href="/pocketbucket">About PocketBucket</a> · <a href="/pocketbucket/privacy">Privacy policy</a></p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="left">
+      <img src="/assets/icon-192.png" alt="">
+      <span>© <span id="year">2026</span> Straybits Corporation</span>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy">privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

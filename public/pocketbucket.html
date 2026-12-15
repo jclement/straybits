@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PocketBucket — S3 server. In your pocket.</title>
+  <meta name="description" content="PocketBucket is an iPhone app that turns your phone's storage into an S3-compatible server for restic, rclone, the AWS CLI and mc.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .pocketbucket-head { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+    .pocketbucket-head img { border-radius: 22%; flex: none; }
+    .pocketbucket-head h1 { margin: 0; }
+    .pocketbucket-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 32px 0; }
+    .pocketbucket-shots img { width: 100%; height: auto; border-radius: 14px; display: block; }
+    @media (max-width: 560px) { .pocketbucket-shots { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+
+<canvas id="bits" aria-hidden="true"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <img src="/assets/icon-192.png" alt="" width="30" height="30">
+      <span>stray<span class="bits">bits</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/#services">./services</a>
+      <a href="/#products">./products</a>
+      <a href="/#about">./about</a>
+      <a href="/#contact">./contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="prose">
+  <p class="eyebrow">// pocketbucket</p>
+  <div class="pocketbucket-head">
+    <img src="/pocketbucket/icon.png" alt="" width="84" height="84">
+    <h1>S3 server. In your pocket.</h1>
+  </div>
+  <p>Your iPhone has more storage than you'll ever fill with photos. PocketBucket turns it into an S3-compatible server for your own backups. Point restic, rclone, the AWS CLI or mc at the address on screen, and your Mac backs up to the phone over Wi-Fi or your tailnet. It's coming soon for iPhone.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Serves S3 over HTTPS</strong> with AWS Signature V4, multipart uploads, streaming uploads and checksums checked before anything is stored.</li>
+    <li><strong>Shows you everything:</strong> every address it listens on (Wi-Fi, hotspot, IPv6, Bonjour and Tailscale), a live traffic scope and a request log.</li>
+    <li><strong>Keeps keys on a short leash.</strong> Each key belongs to one bucket and is read-only, append-only or read-write. Append-only can't overwrite or delete anything.</li>
+    <li><strong>Hands over the config</strong> for rclone, restic, the AWS CLI and mc, with its own certificate authority so clients check TLS properly.</li>
+    <li><strong>Proves it works</strong> with a built-in self-test that runs a real S3 client against the server.</li>
+  </ul>
+
+  <h2>What it doesn't do</h2>
+  <p>No account, ads or analytics, and nothing is sent to us. It serves only while it's open and on screen: lock the phone and it pauses, because that's iOS. It never serves over cellular. Your buckets aren't in iCloud backups, so deleting the app deletes them. Treat it as one more copy of your backups, not the only one.</p>
+
+  <p><a href="/pocketbucket/support">Support</a> · <a href="/pocketbucket/privacy">Privacy policy</a></p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="left">
+      <img src="/assets/icon-192.png" alt="">
+      <span>© <span id="year">2026</span> Straybits Corporation</span>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy">privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
