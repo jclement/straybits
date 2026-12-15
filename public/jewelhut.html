@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JewelHut — The Fort Knox of huts.</title>
+  <meta name="description" content="JewelHut is an offline iPhone vault for your most precious secrets, locked to the Secure Enclave.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .mn-head { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+    .mn-head img { border-radius: 22%; flex: none; }
+    .mn-head h1 { margin: 0; }
+    .mn-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 32px 0; }
+    .mn-shots img { width: 100%; height: auto; border-radius: 14px; display: block; }
+    @media (max-width: 560px) { .mn-shots { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+
+<canvas id="bits" aria-hidden="true"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <img src="/assets/icon-192.png" alt="" width="30" height="30">
+      <span>stray<span class="bits">bits</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/#services">./services</a>
+      <a href="/#products">./products</a>
+      <a href="/#about">./about</a>
+      <a href="/#contact">./contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="prose">
+  <p class="eyebrow">// jewelhut</p>
+  <div class="mn-head">
+    <img src="/jewelhut/icon.png" alt="" width="84" height="84">
+    <h1>The Fort Knox of huts.</h1>
+  </div>
+  <p>JewelHut is a small, completely offline vault for iPhone, for the few secrets you can't afford to lose: the master password to your password manager, recovery codes, the safe combination. Your vault is encrypted under a key that is created inside your iPhone's Secure Enclave and can never leave it. It's coming soon to the App Store.</p>
+
+  <div class="mn-shots">
+    <img src="/jewelhut/1-locked.jpg" alt="The JewelHut lock screen with a PIN keypad" loading="lazy">
+    <img src="/jewelhut/2-list.jpg" alt="A list of five saved secrets" loading="lazy">
+    <img src="/jewelhut/3-detail.jpg" alt="A saved password with digits in blue and symbols in orange" loading="lazy">
+  </div>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Locks your secrets to the chip.</strong> Opening the vault needs your JewelHut PIN or passphrase <em>and</em> Face ID or your device passcode. JewelHut never stores your PIN, not even as a hash: the Secure Enclave checks it.</li>
+    <li><strong>Never asks you to sign in.</strong> There's no account, sync, server or subscription, so there's no session to expire. Changing your Face ID doesn't lock you out.</li>
+    <li><strong>Keeps one-time codes.</strong> Scan a two-factor setup QR code or paste the key, and the current code is right there.</li>
+    <li><strong>Makes passwords readable.</strong> Digits are blue and symbols orange, so a 0 never passes for an O.</li>
+    <li><strong>Generates strong ones.</strong> Random passwords, Diceware and BIP-39 passphrases, with an entropy meter.</li>
+    <li><strong>Cleans up after itself.</strong> Copied secrets expire from the clipboard and stay off your other devices, the app locks the moment you leave it, and it hides itself during screen recording.</li>
+  </ul>
+
+  <h2>What it doesn't do</h2>
+  <p>No ads, purchases, accounts, analytics or tracking, and no network connection. The vault never goes to iCloud or into a backup. That's the point, and it's also the limit: JewelHut is a safe second copy of your crown jewels, not the only one. If you lose or wipe your iPhone, or turn off its passcode, the vault is gone.</p>
+
+  <p><a href="/jewelhut/support">Support</a> · <a href="/jewelhut/privacy">Privacy policy</a></p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="left">
+      <img src="/assets/icon-192.png" alt="">
+      <span>© <span id="year">2026</span> Straybits Corporation</span>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy">privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

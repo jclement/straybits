@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JewelHut Support — Straybits</title>
+  <meta name="description" content="Help with the JewelHut iPhone app.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<canvas id="bits" aria-hidden="true"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <img src="/assets/icon-192.png" alt="" width="30" height="30">
+      <span>stray<span class="bits">bits</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/#services">./services</a>
+      <a href="/#products">./products</a>
+      <a href="/#about">./about</a>
+      <a href="/#contact">./contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="prose">
+  <p class="eyebrow">// jewelhut / support</p>
+  <h1>JewelHut Support</h1>
+  <p class="updated">Locked out of the hut?</p>
+
+  <p>Email <a href="mailto:support@straybits.ca">support@straybits.ca</a>. Include your iPhone model, iOS version and JewelHut version, and tell us what you expected and what happened. <strong>Never send us a password, PIN or screenshot of a secret.</strong> We can't see your vault and will never ask for anything in it.</p>
+
+  <h2>Common questions</h2>
+  <ul>
+    <li><strong>I forgot my PIN or passphrase.</strong> There is no recovery, by design: nobody, including us, can open the vault without it. You can erase the vault from the lock screen and start again, then restore your secrets from your primary copy.</li>
+    <li><strong>Why do I need Face ID or my passcode as well as my PIN?</strong> The vault key in the Secure Enclave requires both. Your PIN proves you know the secret; Face ID or the passcode proves you're holding your unlocked iPhone.</li>
+    <li><strong>I changed my Face ID. Is my vault safe?</strong> Yes. Re-enrolling Face ID or changing your device passcode doesn't affect the vault.</li>
+    <li><strong>I turned off my iPhone passcode and my vault is gone.</strong> iOS deletes the keys JewelHut relies on when the passcode is removed. That can't be undone; set a passcode, create a new vault and restore from your primary copy.</li>
+    <li><strong>Is my vault in my iCloud backup? Can I move it to a new iPhone?</strong> No, on purpose. The vault never leaves the iPhone it was created on. On a new iPhone, set up JewelHut again from your primary copy.</li>
+    <li><strong>What does self-destruct do?</strong> If you turn it on, the vault is erased after the chosen number of wrong PINs or passphrases in a row. It's off by default. Cancelling Face ID doesn't count.</li>
+    <li><strong>Why does it lock every time I switch apps?</strong> That's the default. Settings › Auto-lock can wait a minute or five instead.</li>
+    <li><strong>My one-time codes are wrong.</strong> Codes depend on the iPhone's clock. Make sure Settings › General › Date &amp; Time › Set Automatically is on.</li>
+  </ul>
+
+  <p>JewelHut is a convenience copy. Keep a primary copy of anything irreplaceable somewhere else.</p>
+
+  <p><a href="/jewelhut">About JewelHut</a> · <a href="/jewelhut/privacy">Privacy policy</a></p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="left">
+      <img src="/assets/icon-192.png" alt="">
+      <span>© <span id="year">2026</span> Straybits Corporation</span>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy">privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
