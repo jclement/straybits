@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tally — The snarky calculator.</title>
+  <meta name="description" content="Tally is an iPhone calculator with HP-style keys, RPN, scientific and programmer modes, and a sarcastic personality that awards achievements for dumb maths.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .mn-head { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+    .mn-head img { border-radius: 22%; flex: none; }
+    .mn-head h1 { margin: 0; }
+    .mn-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 32px 0; }
+    .mn-shots img { width: 100%; height: auto; border-radius: 14px; display: block; }
+    @media (max-width: 560px) { .mn-shots { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+
+<canvas id="bits" aria-hidden="true"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <img src="/assets/icon-192.png" alt="" width="30" height="30">
+      <span>stray<span class="bits">bits</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/#services">./services</a>
+      <a href="/#products">./products</a>
+      <a href="/#about">./about</a>
+      <a href="/#contact">./contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="prose">
+  <p class="eyebrow">// tally</p>
+  <div class="mn-head">
+    <img src="/tally/icon.png" alt="" width="84" height="84">
+    <h1>A calculator with opinions.</h1>
+  </div>
+  <p>Tally is a genuinely good iPhone calculator (scientific, programmer, algebraic and HP-style RPN, on keys that feel like a real HP) that happens to be judging you. Tally is dry, a bit British, very good at maths and slightly too aware of it. It comments on your sums, hands out achievements for dumb maths, and, if you dare, occasionally lies.</p>
+
+  <div class="mn-shots">
+    <img src="/tally/1-tally.jpg" alt="Tally reacting to a divide-by-zero on the Nixie theme" loading="lazy">
+    <img src="/tally/2-achievement.jpg" alt="An achievement unlocking for typing 5318008" loading="lazy">
+    <img src="/tally/3-programmer.jpg" alt="Programmer mode in RPN with DEAD BEEF on the stack, Paper theme" loading="lazy">
+  </div>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Does the maths properly.</strong> Algebraic entry with real precedence, or HP-15C-style RPN with a four-level stack and LASTx. Scientific functions in degrees, radians or grads. Programmer mode in hex, decimal, octal and binary with bitwise operations. 0.1 + 0.2 is 0.3.</li>
+    <li><strong>Has a personality.</strong> Five attitude levels, from Polite to Unhinged, with hundreds of lines, many of them spoken. Turn the voice off, or turn Tally down, whenever you like.</li>
+    <li><strong>Awards 150+ achievements.</strong> For 2 + 2, for dividing by zero, for typing 5318008 and turning your phone upside down. Share any badge, or your whole trophy room, as an image.</li>
+    <li><strong>Plays Math Roulette, if you let it.</strong> Turn it on and, now and then, the answer on screen is slightly wrong. Long-press the display to call the bluff. The maths underneath always stays true.</li>
+    <li><strong>Challenges you.</strong> Outcalc is a mental-maths mini-game: a 60-second Speed Round, and Spot the Lie.</li>
+    <li><strong>Converts things.</strong> Fourteen kinds of units (furlongs per fortnight included) and 39 physical constants.</li>
+    <li><strong>Keeps a paper tape</strong> of your calculations, with a red LIE stamp on any lie you caught.</li>
+  </ul>
+
+  <h2>What it doesn't do</h2>
+  <p>No ads, purchases, accounts, analytics or tracking, and no network connection. Everything stays on your iPhone.</p>
+
+  <p><a href="/tally/support">Support</a> · <a href="/tally/privacy">Privacy policy</a></p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="left">
+      <img src="/assets/icon-192.png" alt="">
+      <span>© <span id="year">2026</span> Straybits Corporation</span>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy">privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
