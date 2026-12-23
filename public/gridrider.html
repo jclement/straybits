@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GridRider — Neon rides on your trainer.</title>
+  <meta name="description" content="GridRider turns your smart trainer into an 80s arcade ride: glowing wireframe mountains, a pack to race, workouts, group rides and Zombie Run. In your browser, and soon on iPad.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .mn-head { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+    .mn-head img { border-radius: 22%; flex: none; }
+    .mn-head h1 { margin: 0; }
+    .mn-shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 32px 0; }
+    .mn-shots img { width: 100%; height: auto; border-radius: 14px; display: block; }
+    @media (max-width: 560px) { .mn-shots { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<canvas id="bits" aria-hidden="true"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <img src="/assets/icon-192.png" alt="" width="30" height="30">
+      <span>stray<span class="bits">bits</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/#services">./services</a>
+      <a href="/#products">./products</a>
+      <a href="/#about">./about</a>
+      <a href="/#contact">./contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="prose">
+  <p class="eyebrow">// gridrider</p>
+  <div class="mn-head">
+    <img src="/gridrider/icon.png" alt="" width="84" height="84">
+    <h1>Neon rides on your trainer.</h1>
+  </div>
+  <p>GridRider turns your smart trainer into an 80s arcade ride. Pedal through glowing wireframe mountains while the trainer follows every hill, a pack of computer riders drafts and attacks, and the synthwave gets heavier as the road goes up.</p>
+  <p>It plays in a browser today at <a href="https://gridrider.app">gridrider.app</a>. The iPad app is waiting for Apple's review.</p>
+
+  <div class="mn-shots">
+    <img src="/gridrider/1-neon.jpg" alt="Riding the Neon Grid: a wireframe road under a striped sun, with the pack ahead" loading="lazy">
+    <img src="/gridrider/2-home.jpg" alt="The home screen: courses on the left, the ride and its options on the right" loading="lazy">
+    <img src="/gridrider/3-tv-controller.jpg" alt="The iPad as the handlebar controller while the ride plays on the TV" loading="lazy">
+    <img src="/gridrider/4-voxel.jpg" alt="Voxel Range: blocky green hills" loading="lazy">
+    <img src="/gridrider/5-starlane.jpg" alt="Starlane: a highway of light between the planets" loading="lazy">
+    <img src="/gridrider/6-zombies.jpg" alt="Zombie Run: the horde closing in from behind" loading="lazy">
+  </div>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Talks to your trainer.</strong> Smart trainers with Bluetooth FTMS, heart-rate straps and cadence sensors. Feel 25%, 50%, 75% or all of the real gradient. No trainer yet? A simulated rider pedals for you.</li>
+    <li><strong>Puts the ride on the TV.</strong> On iPad, connect a TV by AirPlay or cable: the world fills the TV, and the iPad on your bars becomes the dashboard, with numbers and buttons big enough for a sweaty thumb.</li>
+    <li><strong>Has three worlds.</strong> Neon Grid, Voxel Range and Starlane, switchable mid-ride. Or Plain: no scenery, just big numbers and graphs.</li>
+    <li><strong>Rides your way.</strong> Six built-in courses, your own GPX routes, or one made to the length and terrain you ask for. Free rides, ERG workouts, an eight-week training plan, your own workout files and an FTP ramp test.</li>
+    <li><strong>Rides with friends.</strong> Share a six-digit code and ride together, up to 16 of you.</li>
+    <li><strong>Has zombies.</strong> Zombie Run gives you two minutes' head start. Then the horde comes. Pedal.</li>
+  </ul>
+
+  <h2>What it doesn't do</h2>
+  <p>No account, ads, analytics or subscription. Rides are saved as FIT files on your device and, on iPad, in Apple Health if you allow it. Upload to Strava or your own Endurain server when you want to.</p>
+
+  <p><a href="https://gridrider.app">Ride now</a> · <a href="https://gridrider.app/support">Support</a> · <a href="https://gridrider.app/privacy">Privacy policy</a></p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="left">
+      <img src="/assets/icon-192.png" alt="">
+      <span>© <span id="year">2026</span> Straybits Corporation</span>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy">privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
