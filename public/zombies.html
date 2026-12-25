@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oh Good, Zombies — Bounce balls. Save the family.</title>
+  <meta name="description" content="Oh Good, Zombies is a free iPhone game: tilt your couch, bounce the ball and mow down a very suburban horde before it reaches your family.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .oz-head { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+    .oz-head img { border-radius: 22%; flex: none; }
+    .oz-head h1 { margin: 0; }
+    .oz-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 32px 0; }
+    .oz-shots img { width: 100%; height: auto; border-radius: 14px; display: block; }
+    @media (max-width: 560px) { .oz-shots { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+
+<canvas id="bits" aria-hidden="true"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <img src="/assets/icon-192.png" alt="" width="30" height="30">
+      <span>stray<span class="bits">bits</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/#services">./services</a>
+      <a href="/#products">./products</a>
+      <a href="/#about">./about</a>
+      <a href="/#contact">./contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="prose">
+  <p class="eyebrow">// zombies</p>
+  <div class="oz-head">
+    <img src="/zombies/icon.png" alt="" width="84" height="84">
+    <h1>Oh Good, Zombies</h1>
+  </div>
+  <p>They're on the lawn. We just seeded that. Tilt your iPhone (or drag a finger) to slide the couch, keep the ball bouncing, and mow down the horde before it gets to your family. Free, and coming soon to the App Store.</p>
+
+  <div class="oz-shots">
+    <img src="/zombies/lawn.jpg" alt="Zombies shuffling down the lawn toward the couch" width="600" height="1304" loading="lazy">
+    <img src="/zombies/monster.jpg" alt="The couch as a purple monster, eating a zombie" width="600" height="1304" loading="lazy">
+    <img src="/zombies/cat.jpg" alt="A cat on the couch, firing lasers" width="600" height="1304" loading="lazy">
+    <img src="/zombies/brenda.jpg" alt="Aunt Brenda, the last boss, in the cemetery" width="600" height="1304" loading="lazy">
+    <img src="/zombies/balls.jpg" alt="A swarm of green frag balls" width="600" height="1304" loading="lazy">
+    <img src="/zombies/hats.jpg" alt="Zombies in Santa hats at the mall" width="600" height="1304" loading="lazy">
+  </div>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Twenty nights</strong> across the lawn, the cul-de-sac, the mall and the cemetery, with a boss at the end of each. Then Overtime, which only ends when you do.</li>
+    <li><strong>Seventeen power-ups:</strong> frag balls, a hungry couch, a laser cat, Grandma's meatloaf. Two of them are not helpful.</li>
+    <li><strong>Your kind of mess:</strong> splatter stays where it lands, as ketchup, slime or confetti.</li>
+    <li><strong>An original soundtrack</strong> and a very sarcastic narrator, each with an off switch.</li>
+    <li><strong>Santa hats</strong> on every zombie, all December.</li>
+  </ul>
+
+  <h2>What it doesn't do</h2>
+  <p>No ads, purchases, account, analytics or tracking, and it needs no internet connection.</p>
+
+  <p><a href="/zombies/support">Support</a> · <a href="/zombies/privacy">Privacy policy</a></p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="left">
+      <img src="/assets/icon-192.png" alt="">
+      <span>© <span id="year">2026</span> Straybits Corporation</span>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy">privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
